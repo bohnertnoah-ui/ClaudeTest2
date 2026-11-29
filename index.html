@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wichteln 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Grenze+Gotisch:wght@600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<style>
+:root{
+  --snow:#ECF0F5; --sheet:#FFFFFF; --ink:#15203A; --ink-soft:#56627B; --rule:#D5DCE6; --rule-strong:#B4BFCF;
+  --wax:#B0222B; --wax-deep:#861820; --wax-hi:#D9545B; --wax-text:#A81F28; --on-wax:#FFFFFF;
+  --kraft:#D8BF97; --kraft-deep:#C2A579; --kraft-flap:#CDB187; --kraft-low:#D1B68B;
+  --letter:#FFFDF7; --letter-ink:#15203A; --letter-soft:#5D6478; --letter-rule:#E1D9C8; --letter-accent:#A81F28;
+  --twine-light:#FFFFFF; --focus:#2D5FD3;
+  --shadow:0 1px 2px rgba(21,32,58,.07), 0 10px 28px rgba(21,32,58,.08);
+  --shadow-lg:0 2px 4px rgba(21,32,58,.10), 0 22px 44px rgba(21,32,58,.18);
+  --font-display:"Grenze Gotisch", Georgia, "Times New Roman", serif;
+  --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --snow:#0D1322; --sheet:#161F35; --ink:#E6EBF4; --ink-soft:#9AA6BD; --rule:#273350; --rule-strong:#3B4A6B;
+    --wax:#C9343D; --wax-deep:#9A222A; --wax-hi:#EB6A72; --wax-text:#F0777E;
+    --kraft:#BFA47A; --kraft-deep:#A2875E; --kraft-flap:#B39870; --kraft-low:#B49A72;
+    --letter:#F1EBDF; --letter-rule:#D8CFBD; --twine-light:#E6EBF4; --focus:#86A8FF;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.25);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.35), 0 22px 44px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--font-body);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0}
+h1,h2{text-wrap:balance}
+[hidden]{display:none!important}
+.wrap{max-width:34rem;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 2.25rem);padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 3.5rem);display:grid;gap:2rem}
+
+.hero{display:grid;gap:.9rem}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--wax-text)}
+.title{font-family:var(--font-display);font-weight:700;font-size:clamp(2.9rem, 13vw, 4.4rem);line-height:.95}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.fact{display:inline-flex;align-items:baseline;gap:.45rem;padding:.4rem .8rem;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);font-size:.9375rem}
+.fact-k{font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.fact-v{font-weight:600;font-variant-numeric:tabular-nums}
+.fact.soon{border-color:var(--wax);background:transparent}
+.fact.soon .fact-v{color:var(--wax-text)}
+.twine{height:5px;border-radius:3px;margin-top:.4rem;background:repeating-linear-gradient(-55deg, var(--wax) 0 5px, var(--twine-light) 5px 10px);box-shadow:0 0 0 1px var(--rule) inset}
+
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);padding:1.5rem 1.25rem}
+.card h2{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+.lede{color:var(--ink-soft);margin-top:.35rem}
+
+.envelope{position:relative;width:min(100%, 20rem);aspect-ratio:8/5;margin:1.4rem auto 1.5rem;perspective:900px;cursor:pointer}
+.env-back,.env-front,.env-low,.env-flap{position:absolute;inset:0;border-radius:9px}
+.env-back{background:var(--kraft-deep)}
+.env-front{background:var(--kraft);clip-path:polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);z-index:1}
+.env-low{background:var(--kraft-low);clip-path:polygon(0 100%, 50% 46%, 100% 100%);z-index:2}
+.env-flap{background:var(--kraft-flap);clip-path:polygon(0 0, 100% 0, 50% 58%);transform-origin:50% 0;transition:transform .5s cubic-bezier(.4,.1,.3,1) .18s;z-index:3}
+.seal{position:absolute;left:50%;top:57%;width:3.4rem;height:3.4rem;transform:translate(-50%,-50%);border-radius:50%;z-index:4;display:grid;place-items:center;
+  background:radial-gradient(circle at 36% 30%, var(--wax-hi), var(--wax) 52%, var(--wax-deep));
+  box-shadow:0 0 0 3px var(--wax), 0 0 0 5px var(--wax-deep), 0 4px 10px rgba(0,0,0,.28)}
+.seal span{font-family:var(--font-display);font-weight:700;font-size:1.7rem;line-height:1;color:var(--wax-deep);text-shadow:0 1px 0 var(--wax-hi)}
+.envelope.opening .seal{animation:seal-pop .32s ease-in forwards}
+.envelope.opening .env-flap{transform:rotateX(180deg)}
+@keyframes seal-pop{to{transform:translate(-50%,-50%) scale(1.35) rotate(-14deg);opacity:0}}
+.dim .envelope{opacity:.5;filter:grayscale(.4);cursor:default}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.25rem;border-radius:10px;border:1px solid transparent;font:600 1rem/1.1 var(--font-body);cursor:pointer;transition:background-color .15s, border-color .15s}
+.btn:focus-visible,.letter:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn-wax{background:var(--wax);color:var(--on-wax);width:100%}
+.btn-wax:hover{background:var(--wax-deep)}
+.btn-ghost{background:transparent;border-color:var(--rule-strong);color:var(--ink)}
+
+#letter-box{display:grid;gap:1rem;justify-items:start}
+.letter{width:100%;background:var(--letter);color:var(--letter-ink);border-radius:8px;box-shadow:var(--shadow-lg);padding:1.1rem 1.4rem 1.5rem;outline:none}
+.letter-head{display:flex;justify-content:space-between;gap:1rem;font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--letter-soft);padding-bottom:.8rem;border-bottom:2px dashed var(--letter-rule);margin-bottom:1.1rem}
+.letter-greet{font-size:1.0625rem;color:var(--letter-soft)}
+.letter-name{font-family:var(--font-display);font-weight:700;font-size:clamp(2.8rem, 14vw, 4.4rem);line-height:1.02;color:var(--letter-accent);margin:.2rem 0 1rem;overflow-wrap:anywhere}
+.letter-facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-size:.9375rem}
+.letter-facts b{font-weight:600}
+.letter-psst{margin-top:1.1rem;font-size:.875rem;color:var(--letter-soft)}
+.letter.in{animation:letter-in .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes letter-in{from{opacity:0;transform:translateY(22px) rotate(-1.2deg) scale(.98)}}
+.fade-out{animation:fade-out .25s ease forwards}
+@keyframes fade-out{to{opacity:0;transform:translateY(-6px)}}
+
+.foot{font-size:.875rem;color:var(--ink-soft)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Wichtel-Auslosung</p>
+    <h1 class="title" id="title">Wichteln 2026</h1>
+    <ul class="facts" id="facts"></ul>
+    <div class="twine" aria-hidden="true"></div>
+  </header>
+
+  <section class="card" aria-live="polite">
+    <div id="sealed" hidden>
+      <h2>Hallo <span id="giver"></span>!</h2>
+      <p class="lede">Hier ist dein Los. Schau am besten allein auf den Bildschirm.</p>
+      <div class="envelope" id="envelope" aria-hidden="true">
+        <div class="env-back"></div><div class="env-front"></div><div class="env-low"></div><div class="env-flap"></div>
+        <div class="seal"><span>W</span></div>
+      </div>
+      <button type="button" class="btn btn-wax" id="open">Siegel brechen</button>
+    </div>
+
+    <div id="letter-box" hidden>
+      <div class="letter" id="letter" tabindex="-1">
+        <p class="letter-head"><span id="lt-round">Wichteln 2026</span><span>Dein Los</span></p>
+        <p class="letter-greet"><span id="lt-giver"></span>, du beschenkst</p>
+        <p class="letter-name" id="lt-name"></p>
+        <ul class="letter-facts" id="lt-facts"></ul>
+        <p class="letter-psst">Psst. Das bleibt unter uns.</p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="hide">Wieder verstecken</button>
+    </div>
+
+    <div id="broken" class="dim" hidden>
+      <h2>Dieser Link ist unvollständig</h2>
+      <p class="lede">Öffne den ganzen Link aus deiner Nachricht. Er ist ziemlich lang und endet mit einer Reihe aus Buchstaben und Zahlen. Klappt es nicht, frag die Orga nach deinem Link.</p>
+      <div class="envelope" aria-hidden="true">
+        <div class="env-back"></div><div class="env-front"></div><div class="env-low"></div><div class="env-flap"></div>
+        <div class="seal"><span>W</span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Jede Person hat ihren eigenen Link. Teil deinen mit niemandem, sonst ist die Überraschung weg.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var TITLE = 'Wichteln 2026';
+  var BUDGET = '20 €';
+  var DATE = '2026-12-23';
+  var SECRET = 'wichteln-2026-lostopf';
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* Los aus dem Link lesen: Nonce (6 Byte) + verschleierter Text */
+  function fnv(bytes) { var h = 0x811c9dc5; for (var i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 0x01000193) >>> 0; } return h; }
+  function keystream(nonce, len) {
+    var seedBytes = new Uint8Array(nonce.length + SECRET.length);
+    seedBytes.set(nonce); for (var i = 0; i < SECRET.length; i++) seedBytes[nonce.length + i] = SECRET.charCodeAt(i) & 255;
+    var s = fnv(seedBytes), out = new Uint8Array(len);
+    for (var k = 0; k < len; k++) {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      out[k] = ((t ^ (t >>> 14)) >>> 0) & 255;
+    }
+    return out;
+  }
+  function fromB64url(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function readLot(hash) {
+    try {
+      var raw = fromB64url(String(hash || '').replace(/^#/, '').trim());
+      if (raw.length < 16) return null;
+      var nonce = raw.subarray(0, 6), body = raw.slice(6), ks = keystream(nonce, body.length);
+      for (var i = 0; i < body.length; i++) body[i] ^= ks[i];
+      var obj = JSON.parse(new TextDecoder().decode(body).trim());
+      if (!obj || typeof obj.g !== 'string' || typeof obj.r !== 'string' || !obj.g || !obj.r) return null;
+      return { giver: obj.g.slice(0, 40), recipient: obj.r.slice(0, 40) };
+    } catch (e) { return null; }
+  }
+
+  /* Datum */
+  function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function fmtDate(s) { var d = parseDate(s); return d ? d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long' }) : ''; }
+  function countdown(s) {
+    var d = parseDate(s); if (!d) return '';
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var n = Math.round((d - t) / 86400000);
+    if (n < 0) return ''; if (n === 0) return 'heute'; if (n === 1) return 'morgen';
+    return 'noch ' + n + ' Tage';
+  }
+
+  function fact(list, k, v, cls) {
+    var li = el('li', 'fact' + (cls ? ' ' + cls : ''));
+    if (k) li.append(el('span', 'fact-k', k));
+    li.append(el('span', 'fact-v', v)); list.append(li);
+  }
+
+  var lot = null;
+  function render() {
+    $('title').textContent = TITLE;
+    var f = $('facts'); f.textContent = '';
+    if (BUDGET) fact(f, 'Budget', BUDGET);
+    if (DATE) fact(f, 'Bescherung', fmtDate(DATE));
+    var cd = countdown(DATE); if (cd) fact(f, '', cd, 'soon');
+
+    lot = readLot(location.hash);
+    $('letter-box').hidden = true;
+    $('sealed').hidden = !lot;
+    $('broken').hidden = !!lot;
+    if (lot) $('giver').textContent = lot.giver;
+  }
+
+  function openLot() {
+    if (!lot) return;
+    $('lt-round').textContent = TITLE;
+    $('lt-giver').textContent = lot.giver;
+    $('lt-name').textContent = lot.recipient;
+    var lf = $('lt-facts'); lf.textContent = '';
+    function add(k, v) { var li = el('li'); li.append(el('b', null, k + ': ')); li.append(document.createTextNode(v)); lf.append(li); }
+    if (BUDGET) add('Budget', BUDGET);
+    if (DATE) add('Bescherung', fmtDate(DATE));
+
+    var env = $('envelope'), sealed = $('sealed'), box = $('letter-box'), letter = $('letter');
+    $('open').disabled = true;
+    env.classList.add('opening');
+    setTimeout(function () {
+      sealed.classList.add('fade-out');
+      setTimeout(function () {
+        sealed.hidden = true; sealed.classList.remove('fade-out'); env.classList.remove('opening'); $('open').disabled = false;
+        box.hidden = false;
+        letter.classList.remove('in'); void letter.offsetWidth; letter.classList.add('in');
+        try { letter.focus({ preventScroll: true }); } catch (e) { letter.focus(); }
+      }, reduceMotion ? 0 : 230);
+    }, reduceMotion ? 0 : 760);
+  }
+
+  function hideLot() {
+    $('letter-box').hidden = true;
+    $('lt-name').textContent = '';
+    $('sealed').hidden = false;
+    $('open').focus();
+  }
+
+  $('open').addEventListener('click', openLot);
+  $('envelope').addEventListener('click', openLot);
+  $('hide').addEventListener('click', hideLot);
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>
