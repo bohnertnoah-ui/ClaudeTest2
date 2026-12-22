@@ -63,6 +63,7 @@ Ohne Server geht es auch: `dist/kraut-und-rabatz.html` ist das ganze Spiel in ei
 | `npm run build` | baut `dist/` |
 | `npm test` | Karten, Determinismus, 120 ganze Kämpfe, Bot-Stärke, Modi, Duell mit 15 % Paketverlust |
 | `npm run test:browser` | spielt ganze Kämpfe im echten Browser (braucht Playwright) |
+| `node test/monkey.mjs` | klickt zufällig durch alle Menüs und meldet Fehler (braucht Playwright) |
 | `npm run balance` | misst Kartenstärken und schreibt `src/sim/balance.js` |
 | `npm run portraits` | rendert Karten- und Anlagenbilder neu (braucht Playwright) |
 | `node tools/start.mjs` | misst, wie schwer die ersten Kämpfe sind |
