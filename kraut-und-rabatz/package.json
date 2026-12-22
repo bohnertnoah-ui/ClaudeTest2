@@ -1,0 +1,21 @@
+{
+  "name": "kraut-und-rabatz",
+  "version": "1.0.0",
+  "description": "Kraut & Rabatz: Echtzeit-Kartenkampf im eskalierten Schrebergarten",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server.mjs",
+    "test": "node test/run.mjs",
+    "balance": "node tools/balance.mjs",
+    "portraits": "node tools/portraits.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/bagel-fat-one": "^5.0.0",
+    "@fontsource/barlow-semi-condensed": "^5.0.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

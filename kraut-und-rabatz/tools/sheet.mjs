@@ -1,0 +1,2 @@
+import { page } from './shot.mjs'; const out = process.argv[2]; const { p, close } = await page(new URL('./sheet.js', import.meta.url).pathname, 2040, 760); await p.waitForFunction('window.ready');
+const n = await p.evaluate('window.n'); for (let i = 0, k = 0; i < n; i += 48, k++) { await p.evaluate(`go(${i},${i + 48})`); await p.screenshot({ path: `${out}/sheet${k}.png` }); } console.log(n, 'Modelle'); await close();

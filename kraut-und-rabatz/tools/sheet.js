@@ -1,0 +1,4 @@
+import * as THREE from 'three'; import { Portraits } from '../src/render/stage.js'; import { MODEL_IDS } from '../src/render/models.js';
+const [from, to] = (window.name || '0,48').split(',').map(Number), W = 170, H = 190, N = 12;
+window.go = (a, b) => { const ids = MODEL_IDS.slice(a, b), r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(W, H); const P = new Portraits(r, W, H), c = document.createElement('canvas'); c.width = W * N; c.height = Math.ceil(ids.length / N) * H; const x = c.getContext('2d'); document.body.innerHTML = ''; document.body.append(c); let tri = {}; ids.forEach((id, i) => { P.draw(id); x.drawImage(r.domElement, i % N * W, Math.floor(i / N) * H); x.fillStyle = '#fff'; x.font = '12px sans-serif'; x.fillText(id + ' ' + r.info.render.triangles, i % N * W + 4, Math.floor(i / N) * H + H - 5); }); return ids.length; };
+window.n = MODEL_IDS.length; window.ready = 1;

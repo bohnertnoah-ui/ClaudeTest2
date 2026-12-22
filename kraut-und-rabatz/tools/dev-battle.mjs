@@ -1,0 +1,2 @@
+import { page } from './shot.mjs'; const [out, w = 390, h = 844, ...jobs] = process.argv.slice(2); const { p, close } = await page(new URL('./dev-battle.js', import.meta.url).pathname, +w, +h); await p.waitForFunction('window.ready', { timeout: 30000 });
+for (const j of jobs) { console.log(j, await p.evaluate(`go(${j})`)); await p.screenshot({ path: `${out}/b_${w}_${j.replace(/,/g, '_')}.png` }); } await close();
