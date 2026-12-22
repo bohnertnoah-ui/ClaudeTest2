@@ -13,10 +13,11 @@ const IDX = Object.fromEntries(ATLAS.ids.map((k, i) => [k, i]));
 export function art(id, cls = '') { const i = IDX[id] ?? 0; return h('i', { cls: 'art ' + cls, style: { backgroundPosition: `${i % ATLAS.n / (ATLAS.n - 1) * 100}% ${Math.floor(i / ATLAS.n) / (ATLAS.rows - 1) * 100}%`, backgroundSize: `${ATLAS.n * 100}% ${ATLAS.rows * 100}%` } }); }
 export const arenaPic = (i, cls = '') => h('i', { cls: 'apic ' + cls, style: { backgroundPosition: `0 ${i * 10}%`, backgroundSize: '100% 1100%' } });
 // Karte als Samentütchen
+const SHY = { karotten: 'Karotten\u00adkommando', flora: 'Fleisch\u00adfresser-Flora', stempel: 'Sach\u00adbearbeiter Stempel', paragraphenreiter: 'Paragraphen\u00adreiter' };
 export function card(id, o = {}) {
   const c = CARD[id], own = S.cards[id], l = o.lv ?? (own ? own.l : 1), up = o.up !== false && own && canUp(id), n = own ? own.n : 0;
   return h((o.tag || 'button') + '.card', { cls: `r-${c.rar}${o.locked ? ' locked' : ''}${o.cls ? ' ' + o.cls : ''}`, style: { '--f': FACTIONS[c.fac].color }, 'data-id': id, onclick: o.on, 'aria-label': `${c.name}, ${c.cost} Kaffee${own ? ', Stufe ' + l : ''}` },
-    h('span.win', art('c_' + id)), h('b.cost', c.id === 'kopie' ? '?' : c.cost), h('span.nm', c.name), o.plain ? null : o.locked ? h('span.lv', o.locked === true ? 'Unentdeckt' : o.locked) : h('span.lv', 'Stufe ' + l),
+    h('span.win', art('c_' + id)), h('b.cost', c.id === 'kopie' ? '?' : c.cost), h('span.nm', SHY[id] || c.name), o.plain ? null : o.locked ? h('span.lv', o.locked === true ? 'Unentdeckt' : o.locked) : h('span.lv', 'Stufe ' + l),
     o.bar && own ? h('span.pb', { cls: up ? 'up' : '' }, h('i', { style: { width: l >= MAXL ? '100%' : Math.min(100, n / needOf(id, l) * 100) + '%' } }), h('em', l >= MAXL ? 'Voll' : `${n}/${needOf(id, l)}`)) : null, own?.nw && o.nw ? h('b.new', 'Neu') : null, o.badge ? h('b.bdg', o.badge) : null, o.count ? h('b.cnt', '×' + o.count) : null);
 }
 export const btn = (label, on, o = {}) => h('button.btn', { cls: o.cls || '', disabled: o.off, onclick: e => { sfx(o.s || 'tap'); on(e); } }, o.ic ? ic(o.ic) : null, h('span', label), o.sub ? h('small', o.sub) : null, o.cost ? h('b.pr', ic(o.cost[0]), num(o.cost[1])) : null);

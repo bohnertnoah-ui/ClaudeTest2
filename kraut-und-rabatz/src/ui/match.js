@@ -43,7 +43,7 @@ export class Match {
     $('#app').append(hud); document.body.classList.add('fight'); if (o.two) document.body.classList.add('two');
   }
   layout() {
-    const w = this.w, W = wide() && !this.o.two; document.body.classList.toggle('wide', W); const hh = this.hands[0]?.el.offsetHeight || 0, th = this.top.offsetHeight; w.pad = W ? { t: 16, b: 16, l: 0, r: Math.min(340, innerWidth * .3) } : this.o.two ? { t: hh + 6, b: hh + 6, l: 2, r: 2 } : { t: th + 4, b: (this.o.watch ? 64 : hh + 6), l: 2, r: 2 }; if (W) w.pad.l = w.pad.r; w.flip = this.me; w.view({ tilt: W ? .98 : this.o.two ? 1.2 : 1.04 }); w.resize();
+    const w = this.w, W = wide() && !this.o.two; document.body.classList.toggle('wide', W); const hh = this.hands[0]?.el.offsetHeight || 0, th = this.top.offsetHeight; w.pad = W ? { t: innerHeight <= 520 ? 12 : 16, b: innerHeight <= 520 ? 6 : 16, l: 0, r: innerHeight <= 520 ? 208 : Math.min(340, innerWidth * .3) } : this.o.two ? { t: hh + 6, b: hh + 6, l: 2, r: 2 } : { t: th + 4, b: (this.o.watch ? 64 : hh + 6), l: 2, r: 2 }; if (W) w.pad.l = w.pad.r; w.flip = this.me; w.view({ tilt: W ? .98 : this.o.two ? 1.2 : 1.04 }); w.resize();
   }
   bind() {
     const on = (t, e, f, op) => { t.addEventListener(e, f, op); (this.un || (this.un = [])).push(() => t.removeEventListener(e, f, op)); };
